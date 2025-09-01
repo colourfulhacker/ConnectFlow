@@ -1,0 +1,49 @@
+import { Switch, Route } from "wouter";
+import { queryClient } from "./lib/queryClient";
+import { QueryClientProvider } from "@tanstack/react-query";
+import { Toaster } from "@/components/ui/toaster";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import NotFound from "@/pages/not-found";
+import Home from "@/pages/home";
+import EcommerceService from "@/pages/services/ecommerce";
+import EdutechService from "@/pages/services/edutech";
+import FintechService from "@/pages/services/fintech";
+import DemoDelivery from "@/pages/demo-delivery";
+import Quotation from "@/pages/quotation";
+import Interns from "@/pages/interns";
+import Navbar from "@/components/layout/navbar";
+import Footer from "@/components/layout/footer";
+
+function Router() {
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <Navbar />
+      <main>
+        <Switch>
+          <Route path="/" component={Home} />
+          <Route path="/services/ecommerce" component={EcommerceService} />
+          <Route path="/services/edutech" component={EdutechService} />
+          <Route path="/services/fintech" component={FintechService} />
+          <Route path="/demo-delivery" component={DemoDelivery} />
+          <Route path="/quotation" component={Quotation} />
+          <Route path="/interns" component={Interns} />
+          <Route component={NotFound} />
+        </Switch>
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <Toaster />
+        <Router />
+      </TooltipProvider>
+    </QueryClientProvider>
+  );
+}
+
+export default App;

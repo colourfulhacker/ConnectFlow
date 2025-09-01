@@ -3,8 +3,8 @@ import { Check } from "lucide-react";
 export default function EngagementModel() {
   const benefits = [
     {
-      title: "100% Advance Payment",
-      description: "Complete project funding upfront ensures dedicated resources and faster delivery."
+      title: "Pay After Demo",
+      description: "Experience the working solution first, pay only when completely satisfied with the demo results."
     },
     {
       title: "Transparent Scope", 
@@ -26,7 +26,7 @@ export default function EngagementModel() {
                 Our <span className="text-gradient">Engagement Model</span>
               </h2>
               <p className="text-xl text-muted-foreground mb-8" data-testid="engagement-model-subtitle">
-                100% advance payment, transparent scope, and rapid MVP delivery that sets us apart from traditional development agencies.
+                Pay after demo, transparent scope, and rapid MVP delivery that sets us apart from traditional development agencies.
               </p>
               
               <div className="space-y-6">

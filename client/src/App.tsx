@@ -11,6 +11,7 @@ import FintechService from "@/pages/services/fintech";
 import DemoDelivery from "@/pages/demo-delivery";
 import Quotation from "@/pages/quotation";
 import Interns from "@/pages/interns";
+import AISolutions from "@/pages/ai-solutions";
 import Navbar from "@/components/layout/navbar";
 import Footer from "@/components/layout/footer";
 
@@ -24,6 +25,7 @@ function Router() {
           <Route path="/services/ecommerce" component={EcommerceService} />
           <Route path="/services/edutech" component={EdutechService} />
           <Route path="/services/fintech" component={FintechService} />
+          <Route path="/ai-solutions" component={AISolutions} />
           <Route path="/demo-delivery" component={DemoDelivery} />
           <Route path="/quotation" component={Quotation} />
           <Route path="/interns" component={Interns} />

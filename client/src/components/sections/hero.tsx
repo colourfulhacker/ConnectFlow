@@ -34,7 +34,7 @@ export default function Hero() {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <div className="animate-fade-up">
           <div className="inline-flex items-center px-4 py-2 rounded-full glass mb-8">
-            <span className="text-sm font-medium text-primary">🚀 Fortune 500-Grade Development</span>
+            <span className="text-sm font-medium text-primary">🚀 Enterprise-Grade Development</span>
           </div>
           
           <h1 className="font-display font-bold text-4xl sm:text-5xl md:text-7xl lg:text-9xl mb-8 tracking-tight leading-none" data-testid="hero-title">
@@ -44,11 +44,11 @@ export default function Hero() {
           </h1>
           
           <p className="text-lg sm:text-xl md:text-2xl text-muted-foreground mb-4 max-w-4xl mx-auto leading-relaxed font-light" data-testid="hero-subtitle">
-            Enterprise-grade software development across all industries with 24-hour demo delivery and 100% advance engagement model.
+            Enterprise-grade software development across all industries with 24-hour demo delivery and pay-after-demo engagement model.
           </p>
           
           <p className="text-base sm:text-lg text-muted-foreground/80 mb-12 max-w-2xl mx-auto">
-            From e-commerce to fintech, healthcare to AI — we build scalable solutions that drive measurable business outcomes.
+            From startup MVPs to enterprise platforms — we deliver proven solutions that multiply revenue, reduce costs, and accelerate growth across every industry.
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-center mb-16">
@@ -81,9 +81,9 @@ export default function Hero() {
               <div className="text-xs text-muted-foreground/60 mt-1">Record Time</div>
             </div>
             <div className="glass-intense rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 hover-lift group">
-              <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-gradient mb-2 sm:mb-3 group-hover:scale-110 transition-transform" data-testid="stat-advance-model">100%</div>
-              <div className="text-sm sm:text-base text-muted-foreground font-medium">Advance Model</div>
-              <div className="text-xs text-muted-foreground/60 mt-1">Risk-Free</div>
+              <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-gradient mb-2 sm:mb-3 group-hover:scale-110 transition-transform" data-testid="stat-payment-model">0%</div>
+              <div className="text-sm sm:text-base text-muted-foreground font-medium">Upfront Payment</div>
+              <div className="text-xs text-muted-foreground/60 mt-1">Pay After Demo</div>
             </div>
             <div className="glass-intense rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 hover-lift group">
               <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-gradient mb-2 sm:mb-3 group-hover:scale-110 transition-transform" data-testid="stat-industries">25+</div>

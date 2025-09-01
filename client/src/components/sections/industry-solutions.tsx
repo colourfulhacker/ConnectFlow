@@ -5,7 +5,7 @@ export default function IndustrySolutions() {
     {
       icon: ShoppingCart,
       title: "E-commerce",
-      description: "Next-generation marketplaces with AI-powered recommendations, omnichannel experiences, and real-time inventory optimization.",
+      description: "Transform shopping experiences with intelligent recommendations that boost sales by 40% and seamless omnichannel integration that keeps customers coming back.",
       features: ["AI product recommendations", "Omnichannel integration", "Advanced analytics", "Global payment systems"],
       growth: "35% YoY",
       projects: "150+"
@@ -13,7 +13,7 @@ export default function IndustrySolutions() {
     {
       icon: DollarSign,
       title: "Fintech",
-      description: "Revolutionary financial platforms with blockchain integration, automated compliance, and instant transaction processing.",
+      description: "Build trust with bulletproof security, lightning-fast transactions, and automated compliance that keeps you ahead of regulations while reducing costs by 60%.",
       features: ["Blockchain technology", "Automated compliance", "Real-time transactions", "Risk assessment AI"],
       growth: "42% YoY",
       projects: "120+"
@@ -21,7 +21,7 @@ export default function IndustrySolutions() {
     {
       icon: BookOpen,
       title: "Edutech",
-      description: "Immersive learning experiences with adaptive AI, virtual classrooms, and personalized educational pathways.",
+      description: "Revolutionize education with AI that adapts to every student's pace, virtual classrooms that feel real, and learning paths that guarantee better outcomes.",
       features: ["Adaptive learning AI", "Virtual reality classes", "Progress analytics", "Gamified content"],
       growth: "28% YoY",
       projects: "85+"
@@ -29,7 +29,7 @@ export default function IndustrySolutions() {
     {
       icon: Heart,
       title: "Healthcare",
-      description: "HIPAA-compliant platforms with telemedicine, AI diagnostics, and integrated patient management systems.",
+      description: "Save lives and reduce costs with AI-powered diagnostics, secure telemedicine platforms, and patient management systems that healthcare providers trust.",
       features: ["HIPAA compliance", "AI diagnostics", "Telemedicine", "Patient analytics"],
       growth: "31% YoY",
       projects: "95+"

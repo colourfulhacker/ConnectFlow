@@ -12,7 +12,7 @@ export default function PortfolioCareers() {
               Explore Our <span className="text-gradient">Portfolio</span>
             </h3>
             <p className="text-muted-foreground mb-6" data-testid="portfolio-description">
-              See real-world applications across e-commerce, edutech, and fintech sectors with detailed case studies and technical implementations.
+              Discover how we've transformed businesses with cutting-edge solutions. From startup MVPs to enterprise platforms, see the results that speak for themselves.
             </p>
             <a 
               href="https://portfolios.cehpoint.co.in/" 
@@ -33,7 +33,7 @@ export default function PortfolioCareers() {
               Join Our <span className="text-gradient">Team</span>
             </h3>
             <p className="text-muted-foreground mb-6" data-testid="careers-description">
-              Looking for talented developers? Apply for our internship program and grow your career with cutting-edge technology projects.
+              Ready to build the future? Join our team of innovators and work on challenging projects that push the boundaries of technology. Grow your skills, make an impact.
             </p>
             <a 
               href="https://internlink.cehpoint.co.in/" 

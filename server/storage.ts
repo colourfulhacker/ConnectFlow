@@ -42,7 +42,10 @@ export class MemStorage implements IStorage {
   async createQuotationRequest(insertRequest: InsertQuotationRequest): Promise<QuotationRequest> {
     const id = randomUUID();
     const request: QuotationRequest = { 
-      ...insertRequest, 
+      ...insertRequest,
+      features: [...insertRequest.features] as string[],
+      techPreferences: insertRequest.techPreferences ?? null,
+      complianceNeeds: insertRequest.complianceNeeds ?? null,
       id, 
       createdAt: new Date() 
     };
@@ -57,7 +60,11 @@ export class MemStorage implements IStorage {
   async createQuotationResponse(insertResponse: InsertQuotationResponse): Promise<QuotationResponse> {
     const id = randomUUID();
     const response: QuotationResponse = { 
-      ...insertResponse, 
+      ...insertResponse,
+      suggestedStack: [...insertResponse.suggestedStack] as string[],
+      dependencies: [...insertResponse.dependencies] as string[],
+      risks: [...insertResponse.risks] as string[],
+      mvpPlan: [...insertResponse.mvpPlan] as { milestone: string; duration: string; deliverables: string[]; }[],
       id, 
       createdAt: new Date() 
     };

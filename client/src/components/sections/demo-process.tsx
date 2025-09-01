@@ -3,17 +3,17 @@ export default function DemoProcess() {
     {
       number: "1",
       title: "Requirements Capture",
-      description: "Submit your project brief through our intelligent quotation system. Our AI analyzes requirements and suggests optimal technical approaches."
+      description: "Tell us your vision through our smart quotation system. Within minutes, our AI provides detailed cost estimates, technical recommendations, and project roadmaps tailored to your needs."
     },
     {
       number: "2", 
       title: "Rapid Development",
-      description: "Our experienced team builds a functional prototype using proven frameworks and accelerated development methodologies within 24 hours."
+      description: "Watch your idea transform into reality. Our expert developers create a fully functional prototype with real features, databases, and user interfaces - all within 24 hours."
     },
     {
       number: "3",
       title: "Demo Handoff",
-      description: "Receive a live, interactive demo with source code, architecture documentation, and a detailed MVP roadmap for full development."
+      description: "Experience your working prototype firsthand. Get complete source code, comprehensive documentation, and a clear roadmap to scale your demo into a full production application."
     }
   ];
 
@@ -25,7 +25,7 @@ export default function DemoProcess() {
             How 24-Hour <span className="text-gradient">Demo Works</span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto" data-testid="demo-process-subtitle">
-            Our rapid prototyping process delivers functional demos in record time
+            Experience your idea as a working application in just 24 hours. See it, test it, love it - then decide to proceed.
           </p>
         </div>
         

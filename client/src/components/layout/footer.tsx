@@ -6,7 +6,7 @@ export default function Footer() {
     { name: "E-commerce Development", href: "/services/ecommerce" },
     { name: "Edutech Solutions", href: "/services/edutech" },
     { name: "Fintech Applications", href: "/services/fintech" },
-    { name: "AI Integration", href: "/#ai-solutions" },
+    { name: "AI Solutions", href: "/ai-solutions" },
   ];
 
   const companyLinks = [
@@ -25,7 +25,7 @@ export default function Footer() {
               Cehpoint
             </div>
             <p className="text-muted-foreground mb-6 max-w-md" data-testid="footer-description">
-              Your long-term technological partner for enterprise-grade software development in e-commerce, edutech, and fintech.
+              Transforming businesses worldwide with AI-powered solutions. Experience our 24-hour demo delivery, pay only when satisfied.
             </p>
             <div className="flex space-x-4">
               <a

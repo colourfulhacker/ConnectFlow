@@ -1,0 +1,955 @@
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cehpoint - Enterprise Software Development | E-commerce, Edutech, Fintech</title>
+    <meta name="description" content="Fortune 500-grade software development for e-commerce, edutech, and fintech. 24-hour demo delivery, 100% advance model, enterprise engineering.">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                borderRadius: {
+                    lg: "var(--radius)",
+                    md: "calc(var(--radius) - 2px)",
+                    sm: "calc(var(--radius) - 4px)",
+                },
+                colors: {
+                    background: "var(--background)",
+                    foreground: "var(--foreground)",
+                    card: {
+                        DEFAULT: "var(--card)",
+                        foreground: "var(--card-foreground)",
+                    },
+                    primary: {
+                        DEFAULT: "var(--primary)",
+                        foreground: "var(--primary-foreground)",
+                    },
+                    secondary: {
+                        DEFAULT: "var(--secondary)",
+                        foreground: "var(--secondary-foreground)",
+                    },
+                    muted: {
+                        DEFAULT: "var(--muted)",
+                        foreground: "var(--muted-foreground)",
+                    },
+                    accent: {
+                        DEFAULT: "var(--accent)",
+                        foreground: "var(--accent-foreground)",
+                    },
+                    border: "var(--border)",
+                    input: "var(--input)",
+                    ring: "var(--ring)",
+                },
+                fontFamily: {
+                    sans: ["Inter", "system-ui", "sans-serif"],
+                },
+                letterSpacing: {
+                    'extra-wide': '0.025em',
+                }
+            },
+        }
+    };
+    </script>
+    
+    <style>
+        :root {
+            --background: hsl(210 40% 98%);
+            --foreground: hsl(222 84% 5%);
+            --card: hsl(0 0% 100%);
+            --card-foreground: hsl(222 84% 5%);
+            --primary: hsl(221 83% 53%);
+            --primary-foreground: hsl(210 40% 98%);
+            --secondary: hsl(210 40% 96%);
+            --secondary-foreground: hsl(222 47% 11%);
+            --muted: hsl(210 40% 96%);
+            --muted-foreground: hsl(215 16% 47%);
+            --accent: hsl(197 92% 50%);
+            --accent-foreground: hsl(222 84% 5%);
+            --border: hsl(214 32% 91%);
+            --input: hsl(214 32% 91%);
+            --ring: hsl(221 83% 53%);
+            --radius: 8px;
+        }
+        
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, hsl(221 83% 53%) 0%, hsl(197 92% 50%) 100%);
+        }
+        
+        .section-spacing {
+            padding-top: 6rem;
+            padding-bottom: 6rem;
+        }
+        
+        .hide-scrollbar {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body class="bg-background text-foreground font-sans antialiased">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-background/95 backdrop-blur-sm border-b border-border z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="text-2xl font-bold text-primary">Cehpoint</div>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="text-foreground hover:text-primary transition-colors duration-200 font-medium">Home</a>
+                        <div class="relative group">
+                            <button class="text-foreground hover:text-primary transition-colors duration-200 font-medium flex items-center">
+                                Services <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                            </button>
+                            <div class="absolute top-full left-0 mt-2 w-48 bg-card shadow-lg rounded-lg border border-border opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                                <a href="#ecommerce" class="block px-4 py-3 text-sm text-foreground hover:bg-muted">E-commerce</a>
+                                <a href="#edutech" class="block px-4 py-3 text-sm text-foreground hover:bg-muted">Edutech</a>
+                                <a href="#fintech" class="block px-4 py-3 text-sm text-foreground hover:bg-muted">Fintech</a>
+                            </div>
+                        </div>
+                        <a href="#demo" class="text-foreground hover:text-primary transition-colors duration-200 font-medium">24-Hour Demo</a>
+                        <a href="#quotation" class="text-foreground hover:text-primary transition-colors duration-200 font-medium">Instant Quote</a>
+                        <a href="#interns" class="text-foreground hover:text-primary transition-colors duration-200 font-medium">Interns</a>
+                    </div>
+                </div>
+                
+                <!-- CTA Button -->
+                <div class="hidden md:block">
+                    <a href="#quotation" class="bg-primary text-primary-foreground px-6 py-2 rounded-lg font-medium hover:bg-primary/90 transition-colors duration-200">
+                        Get Quote
+                    </a>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-foreground hover:text-primary">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Navigation -->
+        <div id="mobile-menu" class="md:hidden hidden bg-card border-b border-border">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#home" class="block px-3 py-2 text-foreground hover:bg-muted rounded-md">Home</a>
+                <a href="#ecommerce" class="block px-3 py-2 text-foreground hover:bg-muted rounded-md">E-commerce</a>
+                <a href="#edutech" class="block px-3 py-2 text-foreground hover:bg-muted rounded-md">Edutech</a>
+                <a href="#fintech" class="block px-3 py-2 text-foreground hover:bg-muted rounded-md">Fintech</a>
+                <a href="#demo" class="block px-3 py-2 text-foreground hover:bg-muted rounded-md">24-Hour Demo</a>
+                <a href="#quotation" class="block px-3 py-2 text-foreground hover:bg-muted rounded-md">Instant Quote</a>
+                <a href="#interns" class="block px-3 py-2 text-foreground hover:bg-muted rounded-md">Interns</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient pt-24 pb-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 tracking-extra-wide leading-tight">
+                    Build, launch, and scale products in<br>
+                    <span class="text-accent">e-commerce, edutech, and fintech.</span>
+                </h1>
+                
+                <p class="text-xl md:text-2xl text-blue-100 mb-12 max-w-4xl mx-auto font-light leading-relaxed">
+                    24-hour demo delivery. 100% advance model. Enterprise-grade engineering.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a href="#quotation" class="bg-white text-primary px-8 py-4 rounded-lg font-semibold text-lg hover:bg-gray-50 transition-all duration-200 transform hover:scale-105 shadow-lg">
+                        Get Instant Quotation
+                    </a>
+                    <a href="https://portfolios.cehpoint.co.in/" target="_blank" class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white hover:text-primary transition-all duration-200">
+                        View Portfolio <i class="fas fa-external-link-alt ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industry Problems Section -->
+    <section class="section-spacing bg-background">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-foreground mb-6 tracking-extra-wide">
+                    We Solve Real Industry Problems
+                </h2>
+                <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+                    Specialized engineering across three high-growth verticals with proven methodologies and compliance frameworks.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- E-commerce -->
+                <div id="ecommerce" class="bg-card rounded-xl p-8 shadow-sm border border-border hover:shadow-lg transition-shadow duration-300">
+                    <div class="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-shopping-cart text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-foreground mb-4">E-commerce</h3>
+                    <p class="text-muted-foreground mb-6 leading-relaxed">
+                        Multi-vendor marketplaces, payment gateways, inventory management, and scalable checkout systems with PCI compliance.
+                    </p>
+                    <ul class="space-y-2 text-sm text-muted-foreground mb-6">
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i> Multi-tenant architecture</li>
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i> Payment processing integration</li>
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i> Real-time inventory sync</li>
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i> Mobile-first design</li>
+                    </ul>
+                    <a href="#quotation" class="text-primary font-semibold hover:text-primary/80 transition-colors">
+                        Get E-commerce Quote <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+                
+                <!-- Edutech -->
+                <div id="edutech" class="bg-card rounded-xl p-8 shadow-sm border border-border hover:shadow-lg transition-shadow duration-300">
+                    <div class="w-16 h-16 bg-accent/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-graduation-cap text-2xl text-accent"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-foreground mb-4">Edutech</h3>
+                    <p class="text-muted-foreground mb-6 leading-relaxed">
+                        Learning management systems, assessment platforms, live streaming, and adaptive learning algorithms with FERPA compliance.
+                    </p>
+                    <ul class="space-y-2 text-sm text-muted-foreground mb-6">
+                        <li class="flex items-center"><i class="fas fa-check text-accent mr-2"></i> Interactive courseware</li>
+                        <li class="flex items-center"><i class="fas fa-check text-accent mr-2"></i> Proctoring systems</li>
+                        <li class="flex items-center"><i class="fas fa-check text-accent mr-2"></i> Progress analytics</li>
+                        <li class="flex items-center"><i class="fas fa-check text-accent mr-2"></i> Collaborative tools</li>
+                    </ul>
+                    <a href="#quotation" class="text-accent font-semibold hover:text-accent/80 transition-colors">
+                        Get Edutech Quote <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+                
+                <!-- Fintech -->
+                <div id="fintech" class="bg-card rounded-xl p-8 shadow-sm border border-border hover:shadow-lg transition-shadow duration-300">
+                    <div class="w-16 h-16 bg-green-500/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-chart-line text-2xl text-green-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-foreground mb-4">Fintech</h3>
+                    <p class="text-muted-foreground mb-6 leading-relaxed">
+                        Digital banking, trading platforms, risk management, and blockchain integration with SOC 2 and regulatory compliance.
+                    </p>
+                    <ul class="space-y-2 text-sm text-muted-foreground mb-6">
+                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2"></i> Secure transactions</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2"></i> KYC/AML integration</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2"></i> Real-time analytics</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-600 mr-2"></i> API-first architecture</li>
+                    </ul>
+                    <a href="#quotation" class="text-green-600 font-semibold hover:text-green-500 transition-colors">
+                        Get Fintech Quote <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI at Cehpoint Section -->
+    <section class="section-spacing bg-muted">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-foreground mb-6 tracking-extra-wide">
+                    AI at Cehpoint
+                </h2>
+                <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+                    Cutting-edge AI initiatives and operational efficiency agents to transform your business processes.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <div class="bg-card rounded-lg p-6 shadow-sm border border-border">
+                    <div class="w-12 h-12 bg-purple-500/10 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-robot text-xl text-purple-600"></i>
+                    </div>
+                    <h3 class="font-semibold text-foreground mb-2">Process Automation</h3>
+                    <p class="text-sm text-muted-foreground">AI agents for workflow optimization and task automation.</p>
+                </div>
+                
+                <div class="bg-card rounded-lg p-6 shadow-sm border border-border">
+                    <div class="w-12 h-12 bg-blue-500/10 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-brain text-xl text-blue-600"></i>
+                    </div>
+                    <h3 class="font-semibold text-foreground mb-2">Predictive Analytics</h3>
+                    <p class="text-sm text-muted-foreground">ML models for forecasting and business intelligence.</p>
+                </div>
+                
+                <div class="bg-card rounded-lg p-6 shadow-sm border border-border">
+                    <div class="w-12 h-12 bg-green-500/10 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-comments text-xl text-green-600"></i>
+                    </div>
+                    <h3 class="font-semibold text-foreground mb-2">Conversational AI</h3>
+                    <p class="text-sm text-muted-foreground">Smart chatbots and virtual assistants for customer service.</p>
+                </div>
+                
+                <div class="bg-card rounded-lg p-6 shadow-sm border border-border">
+                    <div class="w-12 h-12 bg-orange-500/10 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-cogs text-xl text-orange-600"></i>
+                    </div>
+                    <h3 class="font-semibold text-foreground mb-2">Operations AI</h3>
+                    <p class="text-sm text-muted-foreground">Intelligent systems for resource management and optimization.</p>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <a href="#quotation" class="bg-primary text-primary-foreground px-8 py-4 rounded-lg font-semibold text-lg hover:bg-primary/90 transition-all duration-200 inline-flex items-center">
+                    Talk to an AI Solutions Architect
+                    <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 24-Hour Demo Section -->
+    <section id="demo" class="section-spacing bg-background">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-foreground mb-6 tracking-extra-wide">
+                    How 24-Hour Demo Works
+                </h2>
+                <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+                    From concept to working prototype in just 24 hours. See your vision come to life instantly.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-2xl font-bold text-primary">01</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-foreground mb-4">Submit Requirements</h3>
+                    <p class="text-muted-foreground">Share your project idea, target users, and key features through our instant quotation form.</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-2xl font-bold text-accent">02</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-foreground mb-4">Rapid Prototyping</h3>
+                    <p class="text-muted-foreground">Our team builds a functional demo with core features and your branding within 24 hours.</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-green-500/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-2xl font-bold text-green-600">03</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-foreground mb-4">Demo Handoff</h3>
+                    <p class="text-muted-foreground">Receive your working demo with deployment links, source code, and development roadmap.</p>
+                </div>
+            </div>
+            
+            <div class="bg-card rounded-xl p-8 shadow-sm border border-border">
+                <h3 class="text-2xl font-bold text-foreground mb-6">What's Included in Your Demo</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <ul class="space-y-3">
+                            <li class="flex items-center text-muted-foreground">
+                                <i class="fas fa-check text-primary mr-3"></i>
+                                Functional core features
+                            </li>
+                            <li class="flex items-center text-muted-foreground">
+                                <i class="fas fa-check text-primary mr-3"></i>
+                                Responsive design implementation
+                            </li>
+                            <li class="flex items-center text-muted-foreground">
+                                <i class="fas fa-check text-primary mr-3"></i>
+                                Database integration
+                            </li>
+                            <li class="flex items-center text-muted-foreground">
+                                <i class="fas fa-check text-primary mr-3"></i>
+                                API endpoints setup
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <ul class="space-y-3">
+                            <li class="flex items-center text-muted-foreground">
+                                <i class="fas fa-check text-primary mr-3"></i>
+                                Deployment on staging server
+                            </li>
+                            <li class="flex items-center text-muted-foreground">
+                                <i class="fas fa-check text-primary mr-3"></i>
+                                Source code documentation
+                            </li>
+                            <li class="flex items-center text-muted-foreground">
+                                <i class="fas fa-check text-primary mr-3"></i>
+                                Architecture overview
+                            </li>
+                            <li class="flex items-center text-muted-foreground">
+                                <i class="fas fa-check text-primary mr-3"></i>
+                                Next steps roadmap
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Engagement Model Section -->
+    <section class="section-spacing bg-muted">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-foreground mb-6 tracking-extra-wide">
+                    Engagement Model
+                </h2>
+                <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+                    Transparent pricing, 100% advance payment, and rapid MVP delivery for maximum predictability.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-card rounded-xl p-8 shadow-sm border border-border text-center">
+                    <div class="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-handshake text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-foreground mb-4">100% Advance Model</h3>
+                    <p class="text-muted-foreground">
+                        Full payment upfront ensures complete commitment from both sides and eliminates billing disputes.
+                    </p>
+                </div>
+                
+                <div class="bg-card rounded-xl p-8 shadow-sm border border-border text-center">
+                    <div class="w-16 h-16 bg-accent/10 rounded-lg flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-file-contract text-2xl text-accent"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-foreground mb-4">Transparent Scope</h3>
+                    <p class="text-muted-foreground">
+                        Detailed project specifications, timelines, and deliverables defined before work begins.
+                    </p>
+                </div>
+                
+                <div class="bg-card rounded-xl p-8 shadow-sm border border-border text-center">
+                    <div class="w-16 h-16 bg-green-500/10 rounded-lg flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-rocket text-2xl text-green-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-foreground mb-4">Rapid MVP Plan</h3>
+                    <p class="text-muted-foreground">
+                        Structured milestone delivery with weekly progress updates and continuous stakeholder feedback.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instant Quotation Tool -->
+    <section id="quotation" class="section-spacing bg-background">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-foreground mb-6 tracking-extra-wide">
+                    Instant Quotation
+                </h2>
+                <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+                    Get detailed pricing, timeline, and MVP plan in real-time. Export as PDF for your records.
+                </p>
+            </div>
+            
+            <div class="bg-card rounded-xl shadow-lg border border-border overflow-hidden">
+                <div class="p-8">
+                    <form id="quotation-form" class="space-y-6">
+                        <!-- Problem Summary -->
+                        <div>
+                            <label class="block text-sm font-semibold text-foreground mb-2">Project Summary</label>
+                            <textarea id="problem-summary" class="w-full p-4 border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-transparent resize-none" 
+                                      rows="3" placeholder="Describe your project in 2-3 sentences..." required></textarea>
+                        </div>
+                        
+                        <!-- Industry -->
+                        <div>
+                            <label class="block text-sm font-semibold text-foreground mb-2">Industry Focus</label>
+                            <select id="industry" class="w-full p-4 border border-input rounded-lg focus:ring-2 focus:ring-ring" required>
+                                <option value="">Select Industry</option>
+                                <option value="ecommerce">E-commerce</option>
+                                <option value="edutech">Edutech</option>
+                                <option value="fintech">Fintech</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Features -->
+                        <div>
+                            <label class="block text-sm font-semibold text-foreground mb-2">Desired Features</label>
+                            <div class="grid md:grid-cols-2 gap-3">
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="feature-checkbox mr-2 rounded" value="user-auth">
+                                    <span class="text-sm">User Authentication</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="feature-checkbox mr-2 rounded" value="payment">
+                                    <span class="text-sm">Payment Processing</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="feature-checkbox mr-2 rounded" value="admin-panel">
+                                    <span class="text-sm">Admin Panel</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="feature-checkbox mr-2 rounded" value="api">
+                                    <span class="text-sm">API Integration</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="feature-checkbox mr-2 rounded" value="mobile-app">
+                                    <span class="text-sm">Mobile App</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="feature-checkbox mr-2 rounded" value="analytics">
+                                    <span class="text-sm">Analytics Dashboard</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Target Users -->
+                        <div>
+                            <label class="block text-sm font-semibold text-foreground mb-2">Expected Users (Monthly)</label>
+                            <select id="user-scale" class="w-full p-4 border border-input rounded-lg focus:ring-2 focus:ring-ring" required>
+                                <option value="">Select Scale</option>
+                                <option value="small">1K - 10K users</option>
+                                <option value="medium">10K - 100K users</option>
+                                <option value="large">100K - 1M users</option>
+                                <option value="enterprise">1M+ users</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Timeline -->
+                        <div>
+                            <label class="block text-sm font-semibold text-foreground mb-2">Preferred Timeline</label>
+                            <select id="timeline" class="w-full p-4 border border-input rounded-lg focus:ring-2 focus:ring-ring" required>
+                                <option value="">Select Timeline</option>
+                                <option value="rush">2-4 weeks (Rush)</option>
+                                <option value="standard">1-2 months (Standard)</option>
+                                <option value="extended">3-6 months (Extended)</option>
+                                <option value="flexible">Flexible</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Budget Range -->
+                        <div>
+                            <label class="block text-sm font-semibold text-foreground mb-2">Budget Range (USD)</label>
+                            <select id="budget" class="w-full p-4 border border-input rounded-lg focus:ring-2 focus:ring-ring" required>
+                                <option value="">Select Budget</option>
+                                <option value="startup">$5K - $15K</option>
+                                <option value="small">$15K - $50K</option>
+                                <option value="medium">$50K - $150K</option>
+                                <option value="large">$150K+</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Technology Preferences -->
+                        <div>
+                            <label class="block text-sm font-semibold text-foreground mb-2">Technology Preferences (Optional)</label>
+                            <input type="text" id="tech-prefs" class="w-full p-4 border border-input rounded-lg focus:ring-2 focus:ring-ring" 
+                                   placeholder="e.g., React, Node.js, AWS, etc.">
+                        </div>
+                        
+                        <!-- Compliance -->
+                        <div>
+                            <label class="block text-sm font-semibold text-foreground mb-2">Compliance Requirements</label>
+                            <div class="grid md:grid-cols-2 gap-3">
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="compliance-checkbox mr-2 rounded" value="gdpr">
+                                    <span class="text-sm">GDPR</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="compliance-checkbox mr-2 rounded" value="hipaa">
+                                    <span class="text-sm">HIPAA</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="compliance-checkbox mr-2 rounded" value="pci">
+                                    <span class="text-sm">PCI DSS</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="compliance-checkbox mr-2 rounded" value="soc2">
+                                    <span class="text-sm">SOC 2</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-primary text-primary-foreground py-4 rounded-lg font-semibold text-lg hover:bg-primary/90 transition-colors duration-200">
+                            Generate Instant Quotation
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Quotation Results -->
+                <div id="quotation-results" class="hidden border-t border-border bg-muted/50 p-8">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold text-foreground">Your Quotation & MVP Plan</h3>
+                        <button id="export-pdf" class="bg-accent text-accent-foreground px-4 py-2 rounded-lg font-medium hover:bg-accent/90 transition-colors">
+                            <i class="fas fa-download mr-2"></i>Export PDF
+                        </button>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="text-lg font-semibold text-foreground mb-4">Pricing Breakdown</h4>
+                            <div class="bg-card rounded-lg p-6 space-y-3">
+                                <div class="flex justify-between">
+                                    <span class="text-muted-foreground">Base Development</span>
+                                    <span id="base-cost" class="font-semibold">$0</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-muted-foreground">Features & Integrations</span>
+                                    <span id="features-cost" class="font-semibold">$0</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-muted-foreground">Compliance & Security</span>
+                                    <span id="compliance-cost" class="font-semibold">$0</span>
+                                </div>
+                                <div class="border-t border-border pt-3">
+                                    <div class="flex justify-between text-lg">
+                                        <span class="font-semibold text-foreground">Total Estimate</span>
+                                        <span id="total-cost" class="font-bold text-primary">$0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-lg font-semibold text-foreground mb-4">Project Details</h4>
+                            <div class="bg-card rounded-lg p-6 space-y-4">
+                                <div>
+                                    <span class="text-sm text-muted-foreground">Timeline</span>
+                                    <p id="project-timeline" class="font-semibold">8-12 weeks</p>
+                                </div>
+                                <div>
+                                    <span class="text-sm text-muted-foreground">Suggested Tech Stack</span>
+                                    <p id="tech-stack" class="font-semibold">React, Node.js, PostgreSQL, AWS</p>
+                                </div>
+                                <div>
+                                    <span class="text-sm text-muted-foreground">Team Size</span>
+                                    <p id="team-size" class="font-semibold">3-4 developers</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h4 class="text-lg font-semibold text-foreground mb-4">MVP Milestones</h4>
+                        <div id="mvp-milestones" class="space-y-3">
+                            <!-- Milestones will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 pt-6 border-t border-border">
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button class="bg-primary text-primary-foreground px-8 py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors">
+                                Start Project Now
+                            </button>
+                            <button class="border border-border text-foreground px-8 py-3 rounded-lg font-semibold hover:bg-muted transition-colors">
+                                Schedule Consultation
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="section-spacing bg-primary text-primary-foreground">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6 tracking-extra-wide">
+                Explore Our Portfolio
+            </h2>
+            <p class="text-xl text-blue-100 mb-12 max-w-3xl mx-auto">
+                See our enterprise-grade solutions in action across e-commerce, edutech, and fintech domains.
+            </p>
+            <a href="https://portfolios.cehpoint.co.in/" target="_blank" 
+               class="bg-white text-primary px-8 py-4 rounded-lg font-semibold text-lg hover:bg-gray-50 transition-all duration-200 inline-flex items-center">
+                Explore Portfolio
+                <i class="fas fa-external-link-alt ml-2"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Interns Section -->
+    <section id="interns" class="section-spacing bg-background">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-foreground mb-6 tracking-extra-wide">
+                    Join Our Intern Program
+                </h2>
+                <p class="text-xl text-muted-foreground max-w-3xl mx-auto mb-8">
+                    Gain real-world experience working on enterprise projects with cutting-edge technologies. 
+                    Build your portfolio while contributing to production systems.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-code text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-foreground mb-2">Real Projects</h3>
+                    <p class="text-muted-foreground">Work on live client projects across e-commerce, edutech, and fintech domains.</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-accent/10 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-users text-2xl text-accent"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-foreground mb-2">Mentorship</h3>
+                    <p class="text-muted-foreground">One-on-one guidance from senior engineers and architects.</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-green-500/10 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-certificate text-2xl text-green-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-foreground mb-2">Career Growth</h3>
+                    <p class="text-muted-foreground">Direct path to full-time opportunities based on performance.</p>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <a href="https://internlink.cehpoint.co.in/" target="_blank" 
+                   class="bg-primary text-primary-foreground px-8 py-4 rounded-lg font-semibold text-lg hover:bg-primary/90 transition-all duration-200 inline-flex items-center">
+                    Apply for Internship
+                    <i class="fas fa-external-link-alt ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-foreground text-background py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="text-2xl font-bold text-primary mb-4">Cehpoint</div>
+                    <p class="text-gray-400 mb-4">
+                        Enterprise software development for e-commerce, edutech, and fintech. Fortune 500-grade engineering with 24-hour demo delivery.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Services</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#ecommerce" class="hover:text-primary transition-colors">E-commerce</a></li>
+                        <li><a href="#edutech" class="hover:text-primary transition-colors">Edutech</a></li>
+                        <li><a href="#fintech" class="hover:text-primary transition-colors">Fintech</a></li>
+                        <li><a href="#demo" class="hover:text-primary transition-colors">24-Hour Demo</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Resources</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="https://portfolios.cehpoint.co.in/" target="_blank" class="hover:text-primary transition-colors">Portfolio</a></li>
+                        <li><a href="#quotation" class="hover:text-primary transition-colors">Instant Quote</a></li>
+                        <li><a href="https://internlink.cehpoint.co.in/" target="_blank" class="hover:text-primary transition-colors">Internships</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>hello@cehpoint.co.in</li>
+                        <li>+91 (000) 000-0000</li>
+                        <li>Bangalore, India</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Cehpoint. All rights reserved. Built with enterprise-grade engineering.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    (function() {
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Quotation form calculation
+        const quotationForm = document.getElementById('quotation-form');
+        const quotationResults = document.getElementById('quotation-results');
+        
+        quotationForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Calculate pricing based on form inputs
+            const industry = document.getElementById('industry').value;
+            const userScale = document.getElementById('user-scale').value;
+            const timeline = document.getElementById('timeline').value;
+            const budget = document.getElementById('budget').value;
+            
+            const features = Array.from(document.querySelectorAll('.feature-checkbox:checked')).map(cb => cb.value);
+            const compliance = Array.from(document.querySelectorAll('.compliance-checkbox:checked')).map(cb => cb.value);
+            
+            // Base cost calculation
+            let baseCost = 15000; // Base starting cost
+            
+            // Industry multipliers
+            const industryMultipliers = {
+                'ecommerce': 1.2,
+                'edutech': 1.1,
+                'fintech': 1.5,
+                'other': 1.0
+            };
+            
+            // Scale multipliers
+            const scaleMultipliers = {
+                'small': 1.0,
+                'medium': 1.5,
+                'large': 2.0,
+                'enterprise': 3.0
+            };
+            
+            // Timeline adjustments
+            const timelineMultipliers = {
+                'rush': 1.5,
+                'standard': 1.0,
+                'extended': 0.9,
+                'flexible': 0.8
+            };
+            
+            baseCost *= (industryMultipliers[industry] || 1.0);
+            baseCost *= (scaleMultipliers[userScale] || 1.0);
+            baseCost *= (timelineMultipliers[timeline] || 1.0);
+            
+            // Feature costs
+            const featureCosts = {
+                'user-auth': 3000,
+                'payment': 8000,
+                'admin-panel': 5000,
+                'api': 4000,
+                'mobile-app': 12000,
+                'analytics': 6000
+            };
+            
+            let totalFeatureCost = 0;
+            features.forEach(feature => {
+                totalFeatureCost += featureCosts[feature] || 0;
+            });
+            
+            // Compliance costs
+            const complianceCosts = {
+                'gdpr': 5000,
+                'hipaa': 8000,
+                'pci': 6000,
+                'soc2': 10000
+            };
+            
+            let totalComplianceCost = 0;
+            compliance.forEach(comp => {
+                totalComplianceCost += complianceCosts[comp] || 0;
+            });
+            
+            const totalCost = baseCost + totalFeatureCost + totalComplianceCost;
+            
+            // Update UI
+            document.getElementById('base-cost').textContent = `$${baseCost.toLocaleString()}`;
+            document.getElementById('features-cost').textContent = `$${totalFeatureCost.toLocaleString()}`;
+            document.getElementById('compliance-cost').textContent = `$${totalComplianceCost.toLocaleString()}`;
+            document.getElementById('total-cost').textContent = `$${totalCost.toLocaleString()}`;
+            
+            // Timeline estimation
+            const timelineEstimates = {
+                'rush': '2-4 weeks',
+                'standard': '6-10 weeks',
+                'extended': '12-20 weeks',
+                'flexible': '8-16 weeks'
+            };
+            
+            document.getElementById('project-timeline').textContent = timelineEstimates[timeline] || '8-12 weeks';
+            
+            // Tech stack recommendation
+            const techStacks = {
+                'ecommerce': 'React, Node.js, PostgreSQL, Stripe, AWS',
+                'edutech': 'React, Node.js, MongoDB, WebRTC, AWS',
+                'fintech': 'React, Node.js, PostgreSQL, Plaid, AWS',
+                'other': 'React, Node.js, PostgreSQL, AWS'
+            };
+            
+            document.getElementById('tech-stack').textContent = techStacks[industry] || 'React, Node.js, PostgreSQL, AWS';
+            
+            // Team size
+            const teamSizes = {
+                'small': '2-3 developers',
+                'medium': '3-5 developers',
+                'large': '5-8 developers',
+                'enterprise': '8-12 developers'
+            };
+            
+            document.getElementById('team-size').textContent = teamSizes[userScale] || '3-4 developers';
+            
+            // Generate milestones
+            const milestonesContainer = document.getElementById('mvp-milestones');
+            const baseMilestones = [
+                { week: '1-2', title: 'Project Setup & Architecture', description: 'Repository setup, infrastructure planning, and database design' },
+                { week: '3-4', title: 'Core Backend Development', description: 'API development, authentication, and database implementation' },
+                { week: '5-6', title: 'Frontend Development', description: 'UI implementation, component development, and responsive design' },
+                { week: '7-8', title: 'Integration & Testing', description: 'API integration, end-to-end testing, and bug fixes' },
+                { week: '9-10', title: 'Deployment & Launch', description: 'Production deployment, performance optimization, and go-live' }
+            ];
+            
+            milestonesContainer.innerHTML = '';
+            baseMilestones.forEach(milestone => {
+                const milestoneDiv = document.createElement('div');
+                milestoneDiv.className = 'bg-card rounded-lg p-4 border border-border';
+                milestoneDiv.innerHTML = `
+                    <div class="flex justify-between items-start mb-2">
+                        <h5 class="font-semibold text-foreground">${milestone.title}</h5>
+                        <span class="text-sm text-muted-foreground">Week ${milestone.week}</span>
+                    </div>
+                    <p class="text-sm text-muted-foreground">${milestone.description}</p>
+                `;
+                milestonesContainer.appendChild(milestoneDiv);
+            });
+            
+            // Show results
+            quotationResults.classList.remove('hidden');
+            quotationResults.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        
+        // PDF Export (mock functionality)
+        document.getElementById('export-pdf').addEventListener('click', function() {
+            // TODO: Implement actual PDF generation
+            alert('PDF export functionality would be implemented with a library like jsPDF or server-side generation.');
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('bg-background/95');
+            } else {
+                nav.classList.remove('bg-background/95');
+            }
+        });
+    })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,838 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cehpoint - Enterprise Software Development | E-commerce, Edutech, Fintech Solutions</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    borderRadius: {
+                        lg: "var(--radius)",
+                        md: "calc(var(--radius) - 2px)",
+                        sm: "calc(var(--radius) - 4px)",
+                    },
+                    colors: {
+                        background: "var(--background)",
+                        foreground: "var(--foreground)",
+                        card: {
+                            DEFAULT: "var(--card)",
+                            foreground: "var(--card-foreground)",
+                        },
+                        primary: {
+                            DEFAULT: "var(--primary)",
+                            foreground: "var(--primary-foreground)",
+                        },
+                        secondary: {
+                            DEFAULT: "var(--secondary)",
+                            foreground: "var(--secondary-foreground)",
+                        },
+                        muted: {
+                            DEFAULT: "var(--muted)",
+                            foreground: "var(--muted-foreground)",
+                        },
+                        accent: {
+                            DEFAULT: "var(--accent)",
+                            foreground: "var(--accent-foreground)",
+                        },
+                        border: "var(--border)",
+                        input: "var(--input)",
+                        ring: "var(--ring)",
+                    },
+                    fontFamily: {
+                        sans: ["Inter", "system-ui", "sans-serif"],
+                        display: ["Space Grotesk", "system-ui", "sans-serif"],
+                    },
+                    animation: {
+                        'fade-up': 'fadeUp 0.6s ease-out',
+                        'fade-in': 'fadeIn 0.8s ease-out',
+                        'slide-in': 'slideIn 0.5s ease-out',
+                        'float': 'float 3s ease-in-out infinite',
+                    }
+                },
+            }
+        };
+    </script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Heroicons -->
+    <script src="https://unpkg.com/heroicons@2.0.18/24/outline/index.js" type="module"></script>
+    
+    <style>
+        :root {
+            --background: hsl(222 84% 5%);
+            --foreground: hsl(210 40% 98%);
+            --card: hsl(222 84% 5%);
+            --card-foreground: hsl(210 40% 98%);
+            --primary: hsl(217 91% 60%);
+            --primary-foreground: hsl(222 84% 5%);
+            --secondary: hsl(217 32% 17%);
+            --secondary-foreground: hsl(210 40% 98%);
+            --muted: hsl(217 32% 17%);
+            --muted-foreground: hsl(215 20% 65%);
+            --accent: hsl(217 91% 60%);
+            --accent-foreground: hsl(222 84% 5%);
+            --border: hsl(217 32% 17%);
+            --input: hsl(217 32% 17%);
+            --ring: hsl(217 91% 60%);
+            --radius: 0.75rem;
+        }
+        
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        
+        .font-display {
+            font-family: 'Space Grotesk', system-ui, sans-serif;
+        }
+        
+        .glass {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .gradient-primary {
+            background: linear-gradient(135deg, hsl(217 91% 60%) 0%, hsl(262 83% 58%) 100%);
+        }
+        
+        .gradient-secondary {
+            background: linear-gradient(135deg, hsl(217 32% 17%) 0%, hsl(222 84% 5%) 100%);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, hsl(217 91% 60%) 0%, hsl(262 83% 58%) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .hover-lift {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, hsl(217 91% 60%) 0%, hsl(262 83% 58%) 100%);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 25px -5px rgba(59, 130, 246, 0.3);
+        }
+    </style>
+</head>
+
+<body class="bg-background text-foreground antialiased">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="font-display font-bold text-xl text-gradient">Cehpoint</div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#services" class="text-muted-foreground hover:text-foreground transition-colors">Services</a>
+                    <a href="#ai-solutions" class="text-muted-foreground hover:text-foreground transition-colors">AI Solutions</a>
+                    <a href="#quotation" class="text-muted-foreground hover:text-foreground transition-colors">Get Quote</a>
+                    <a href="https://portfolios.cehpoint.co.in/" target="_blank" class="text-muted-foreground hover:text-foreground transition-colors">Portfolio</a>
+                    <a href="https://internlink.cehpoint.co.in/" target="_blank" class="text-muted-foreground hover:text-foreground transition-colors">Careers</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="btn-primary px-6 py-2 rounded-lg text-primary-foreground font-medium">
+                        Get Instant Quote
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Gradient -->
+        <div class="absolute inset-0 bg-gradient-to-br from-background via-secondary to-background"></div>
+        
+        <!-- Floating Elements -->
+        <div class="absolute inset-0">
+            <div class="absolute top-20 left-10 w-20 h-20 bg-primary/20 rounded-full blur-xl animate-float"></div>
+            <div class="absolute top-40 right-20 w-32 h-32 bg-accent/10 rounded-full blur-2xl animate-float" style="animation-delay: 1s;"></div>
+            <div class="absolute bottom-20 left-1/4 w-24 h-24 bg-primary/15 rounded-full blur-xl animate-float" style="animation-delay: 2s;"></div>
+        </div>
+        
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="animate-fade-up">
+                <h1 class="font-display font-bold text-5xl md:text-7xl lg:text-8xl mb-6 tracking-tight">
+                    Build, launch, and 
+                    <span class="text-gradient">scale products</span>
+                    <br class="hidden md:block">
+                    in e-commerce, edutech, and fintech.
+                </h1>
+                
+                <p class="text-xl md:text-2xl text-muted-foreground mb-8 max-w-3xl mx-auto leading-relaxed">
+                    24-hour demo delivery. 100% advance model. Enterprise-grade engineering.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
+                    <button class="btn-primary px-8 py-4 rounded-xl text-lg font-semibold text-primary-foreground">
+                        Get Instant Quotation
+                    </button>
+                    <a href="https://portfolios.cehpoint.co.in/" target="_blank" 
+                       class="px-8 py-4 rounded-xl border border-border text-lg font-semibold hover:bg-secondary transition-all duration-300">
+                        View Portfolio
+                    </a>
+                </div>
+                
+                <!-- Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+                    <div class="glass rounded-2xl p-6 hover-lift">
+                        <div class="text-3xl font-bold text-primary mb-2">24h</div>
+                        <div class="text-muted-foreground">Demo Delivery</div>
+                    </div>
+                    <div class="glass rounded-2xl p-6 hover-lift">
+                        <div class="text-3xl font-bold text-primary mb-2">100%</div>
+                        <div class="text-muted-foreground">Advance Model</div>
+                    </div>
+                    <div class="glass rounded-2xl p-6 hover-lift">
+                        <div class="text-3xl font-bold text-primary mb-2">3+</div>
+                        <div class="text-muted-foreground">Core Industries</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industry Solutions -->
+    <section id="services" class="py-24 bg-secondary/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 animate-fade-up">
+                <h2 class="font-display font-bold text-4xl md:text-6xl mb-6">
+                    We Solve Real 
+                    <span class="text-gradient">Industry Problems</span>
+                </h2>
+                <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+                    Enterprise-grade solutions across three critical business verticals
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- E-commerce -->
+                <div class="glass rounded-3xl p-8 hover-lift group">
+                    <div class="w-16 h-16 bg-primary/20 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary/30 transition-colors">
+                        <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m7.6 0L9 10m7.6 3L7 13m0 0L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17M17 13v6a2 2 0 01-2 2H9a2 2 0 01-2-2v-6.001"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl mb-4">E-commerce</h3>
+                    <p class="text-muted-foreground mb-6">
+                        Scalable marketplaces, payment integrations, inventory management, and conversion optimization systems.
+                    </p>
+                    <ul class="space-y-2 text-sm text-muted-foreground">
+                        <li class="flex items-center">
+                            <div class="w-1.5 h-1.5 bg-primary rounded-full mr-3"></div>
+                            Multi-vendor platforms
+                        </li>
+                        <li class="flex items-center">
+                            <div class="w-1.5 h-1.5 bg-primary rounded-full mr-3"></div>
+                            Payment gateway integration
+                        </li>
+                        <li class="flex items-center">
+                            <div class="w-1.5 h-1.5 bg-primary rounded-full mr-3"></div>
+                            Real-time analytics
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Edutech -->
+                <div class="glass rounded-3xl p-8 hover-lift group">
+                    <div class="w-16 h-16 bg-primary/20 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary/30 transition-colors">
+                        <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C20.832 18.477 19.246 18 17.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl mb-4">Edutech</h3>
+                    <p class="text-muted-foreground mb-6">
+                        Learning management systems, student portals, assessment tools, and interactive educational platforms.
+                    </p>
+                    <ul class="space-y-2 text-sm text-muted-foreground">
+                        <li class="flex items-center">
+                            <div class="w-1.5 h-1.5 bg-primary rounded-full mr-3"></div>
+                            LMS platforms
+                        </li>
+                        <li class="flex items-center">
+                            <div class="w-1.5 h-1.5 bg-primary rounded-full mr-3"></div>
+                            Virtual classrooms
+                        </li>
+                        <li class="flex items-center">
+                            <div class="w-1.5 h-1.5 bg-primary rounded-full mr-3"></div>
+                            Progress tracking
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Fintech -->
+                <div class="glass rounded-3xl p-8 hover-lift group">
+                    <div class="w-16 h-16 bg-primary/20 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary/30 transition-colors">
+                        <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl mb-4">Fintech</h3>
+                    <p class="text-muted-foreground mb-6">
+                        Secure financial applications, blockchain solutions, payment processing, and compliance-ready systems.
+                    </p>
+                    <ul class="space-y-2 text-sm text-muted-foreground">
+                        <li class="flex items-center">
+                            <div class="w-1.5 h-1.5 bg-primary rounded-full mr-3"></div>
+                            Payment solutions
+                        </li>
+                        <li class="flex items-center">
+                            <div class="w-1.5 h-1.5 bg-primary rounded-full mr-3"></div>
+                            Blockchain integration
+                        </li>
+                        <li class="flex items-center">
+                            <div class="w-1.5 h-1.5 bg-primary rounded-full mr-3"></div>
+                            Compliance tools
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Solutions -->
+    <section id="ai-solutions" class="py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-display font-bold text-4xl md:text-6xl mb-6">
+                    AI at <span class="text-gradient">Cehpoint</span>
+                </h2>
+                <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+                    Cutting-edge AI initiatives and intelligent agents to reduce operational effort
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <div class="glass rounded-2xl p-6 hover-lift">
+                    <div class="w-12 h-12 bg-gradient-primary rounded-xl flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Smart Automation</h3>
+                    <p class="text-muted-foreground text-sm">AI-powered workflow automation and process optimization</p>
+                </div>
+                
+                <div class="glass rounded-2xl p-6 hover-lift">
+                    <div class="w-12 h-12 bg-gradient-primary rounded-xl flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Intelligent Chatbots</h3>
+                    <p class="text-muted-foreground text-sm">AI agents for customer support and lead qualification</p>
+                </div>
+                
+                <div class="glass rounded-2xl p-6 hover-lift">
+                    <div class="w-12 h-12 bg-gradient-primary rounded-xl flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Predictive Analytics</h3>
+                    <p class="text-muted-foreground text-sm">ML models for business intelligence and forecasting</p>
+                </div>
+                
+                <div class="glass rounded-2xl p-6 hover-lift">
+                    <div class="w-12 h-12 bg-gradient-primary rounded-xl flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Performance Optimization</h3>
+                    <p class="text-muted-foreground text-sm">AI-driven code optimization and system performance tuning</p>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <button class="btn-primary px-8 py-4 rounded-xl text-lg font-semibold text-primary-foreground">
+                    Talk to an AI Solutions Architect
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- How 24-Hour Demo Works -->
+    <section class="py-24 bg-secondary/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-display font-bold text-4xl md:text-6xl mb-6">
+                    How 24-Hour <span class="text-gradient">Demo Works</span>
+                </h2>
+                <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+                    Our rapid prototyping process delivers functional demos in record time
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center group">
+                    <div class="w-20 h-20 bg-gradient-primary rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+                        <span class="text-2xl font-bold text-white">1</span>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl mb-4">Requirements Capture</h3>
+                    <p class="text-muted-foreground">
+                        Submit your project brief through our intelligent quotation system. Our AI analyzes requirements and suggests optimal technical approaches.
+                    </p>
+                </div>
+                
+                <div class="text-center group">
+                    <div class="w-20 h-20 bg-gradient-primary rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+                        <span class="text-2xl font-bold text-white">2</span>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl mb-4">Rapid Development</h3>
+                    <p class="text-muted-foreground">
+                        Our experienced team builds a functional prototype using proven frameworks and accelerated development methodologies within 24 hours.
+                    </p>
+                </div>
+                
+                <div class="text-center group">
+                    <div class="w-20 h-20 bg-gradient-primary rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+                        <span class="text-2xl font-bold text-white">3</span>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl mb-4">Demo Handoff</h3>
+                    <p class="text-muted-foreground">
+                        Receive a live, interactive demo with source code, architecture documentation, and a detailed MVP roadmap for full development.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Engagement Model -->
+    <section class="py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass rounded-3xl p-12">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="font-display font-bold text-4xl md:text-5xl mb-6">
+                            Our <span class="text-gradient">Engagement Model</span>
+                        </h2>
+                        <p class="text-xl text-muted-foreground mb-8">
+                            100% advance payment, transparent scope, and rapid MVP delivery that sets us apart from traditional development agencies.
+                        </p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-lg mb-1">100% Advance Payment</h3>
+                                    <p class="text-muted-foreground">Complete project funding upfront ensures dedicated resources and faster delivery.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-4">
+                                <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-lg mb-1">Transparent Scope</h3>
+                                    <p class="text-muted-foreground">Fixed deliverables, clear timelines, and no hidden costs or scope creep.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-4">
+                                <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-lg mb-1">Rapid MVP Plan</h3>
+                                    <p class="text-muted-foreground">Accelerated development with milestone-based delivery and continuous feedback loops.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="relative">
+                        <div class="aspect-square bg-gradient-primary rounded-3xl p-8 relative overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent"></div>
+                            <div class="relative z-10 h-full flex flex-col justify-center text-center text-white">
+                                <div class="text-6xl font-bold mb-4">24h</div>
+                                <div class="text-xl font-medium mb-2">Demo Delivery</div>
+                                <div class="text-sm opacity-90">From concept to working prototype</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instant Quotation -->
+    <section id="quotation" class="py-24 bg-secondary/50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="font-display font-bold text-4xl md:text-6xl mb-6">
+                    Get Instant <span class="text-gradient">Quotation</span>
+                </h2>
+                <p class="text-xl text-muted-foreground">
+                    AI-powered estimation with detailed MVP roadmap and technical recommendations
+                </p>
+            </div>
+            
+            <div class="glass rounded-3xl p-8">
+                <form class="space-y-6">
+                    <!-- Project Summary -->
+                    <div>
+                        <label class="block text-sm font-medium mb-3">Project Summary</label>
+                        <textarea 
+                            data-mock="true"
+                            class="w-full px-4 py-3 bg-input border border-border rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent transition-all resize-none" 
+                            rows="4" 
+                            placeholder="Describe your project idea and core requirements...">
+                        </textarea>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Industry -->
+                        <div>
+                            <label class="block text-sm font-medium mb-3">Industry</label>
+                            <select data-mock="true" class="w-full px-4 py-3 bg-input border border-border rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent transition-all">
+                                <option>E-commerce</option>
+                                <option>Edutech</option>
+                                <option>Fintech</option>
+                                <option>Healthcare</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Target Users -->
+                        <div>
+                            <label class="block text-sm font-medium mb-3">Expected Users</label>
+                            <select data-mock="true" class="w-full px-4 py-3 bg-input border border-border rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent transition-all">
+                                <option>0-1,000</option>
+                                <option>1,000-10,000</option>
+                                <option>10,000-100,000</option>
+                                <option>100,000+</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Timeline -->
+                        <div>
+                            <label class="block text-sm font-medium mb-3">Timeline</label>
+                            <select data-mock="true" class="w-full px-4 py-3 bg-input border border-border rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent transition-all">
+                                <option>1-2 months</option>
+                                <option>3-6 months</option>
+                                <option>6-12 months</option>
+                                <option>12+ months</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Budget Range -->
+                        <div>
+                            <label class="block text-sm font-medium mb-3">Budget Range</label>
+                            <select data-mock="true" class="w-full px-4 py-3 bg-input border border-border rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent transition-all">
+                                <option>$10k - $25k</option>
+                                <option>$25k - $50k</option>
+                                <option>$50k - $100k</option>
+                                <option>$100k+</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Features -->
+                    <div>
+                        <label class="block text-sm font-medium mb-3">Key Features</label>
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="checkbox" data-mock="true" class="rounded border-border text-primary focus:ring-primary">
+                                <span class="text-sm">User Authentication</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="checkbox" data-mock="true" class="rounded border-border text-primary focus:ring-primary">
+                                <span class="text-sm">Payment Integration</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="checkbox" data-mock="true" class="rounded border-border text-primary focus:ring-primary">
+                                <span class="text-sm">Real-time Chat</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="checkbox" data-mock="true" class="rounded border-border text-primary focus:ring-primary">
+                                <span class="text-sm">Analytics Dashboard</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="checkbox" data-mock="true" class="rounded border-border text-primary focus:ring-primary">
+                                <span class="text-sm">API Integration</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="checkbox" data-mock="true" class="rounded border-border text-primary focus:ring-primary">
+                                <span class="text-sm">Mobile App</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" data-event="click:generateQuotation" class="w-full btn-primary py-4 rounded-xl text-lg font-semibold text-primary-foreground">
+                        Generate AI-Powered Quotation
+                    </button>
+                </form>
+                
+                <!-- Quotation Results (Hidden by default) -->
+                <div class="mt-8 p-6 bg-muted/50 rounded-2xl border border-border" style="display: none;" data-quotation-results>
+                    <h3 class="font-display font-bold text-2xl mb-4">Your Instant Quotation</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-primary mb-2" data-bind="quote.price">$45,000</div>
+                            <div class="text-muted-foreground">Estimated Cost</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-primary mb-2" data-bind="quote.timeline">12 weeks</div>
+                            <div class="text-muted-foreground">Development Time</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-primary mb-2" data-bind="quote.team">4 devs</div>
+                            <div class="text-muted-foreground">Team Size</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-4">
+                        <button class="btn-primary px-6 py-3 rounded-xl font-semibold text-primary-foreground flex-1">
+                            Start Project Now
+                        </button>
+                        <button class="px-6 py-3 rounded-xl border border-border font-semibold hover:bg-secondary transition-colors">
+                            Download PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio & Careers CTAs -->
+    <section class="py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Portfolio -->
+                <div class="glass rounded-3xl p-8 hover-lift">
+                    <h3 class="font-display font-bold text-3xl mb-4">
+                        Explore Our <span class="text-gradient">Portfolio</span>
+                    </h3>
+                    <p class="text-muted-foreground mb-6">
+                        See real-world applications across e-commerce, edutech, and fintech sectors with detailed case studies and technical implementations.
+                    </p>
+                    <a href="https://portfolios.cehpoint.co.in/" target="_blank" 
+                       class="btn-primary inline-flex items-center px-6 py-3 rounded-xl font-semibold text-primary-foreground">
+                        View Portfolio
+                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
+                    </a>
+                </div>
+                
+                <!-- Careers -->
+                <div class="glass rounded-3xl p-8 hover-lift">
+                    <h3 class="font-display font-bold text-3xl mb-4">
+                        Join Our <span class="text-gradient">Team</span>
+                    </h3>
+                    <p class="text-muted-foreground mb-6">
+                        Looking for talented developers? Apply for our internship program and grow your career with cutting-edge technology projects.
+                    </p>
+                    <a href="https://internlink.cehpoint.co.in/" target="_blank" 
+                       class="btn-primary inline-flex items-center px-6 py-3 rounded-xl font-semibold text-primary-foreground">
+                        Apply for Internship
+                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-secondary/50 border-t border-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="md:col-span-2">
+                    <div class="font-display font-bold text-2xl text-gradient mb-4">Cehpoint</div>
+                    <p class="text-muted-foreground mb-6 max-w-md">
+                        Your long-term technological partner for enterprise-grade software development in e-commerce, edutech, and fintech.
+                    </p>
+                    <div class="flex space-x-4">
+                        <div class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center hover:bg-primary/30 transition-colors cursor-pointer">
+                            <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                            </svg>
+                        </div>
+                        <div class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center hover:bg-primary/30 transition-colors cursor-pointer">
+                            <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </div>
+                        <div class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center hover:bg-primary/30 transition-colors cursor-pointer">
+                            <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.097.118.112.222.085.343-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.759-1.378l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.624 0 11.99-5.367 11.99-11.987C24.007 5.367 18.641.001 12.017.001z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Services</h4>
+                    <ul class="space-y-2 text-muted-foreground">
+                        <li><a href="#" class="hover:text-foreground transition-colors">E-commerce Development</a></li>
+                        <li><a href="#" class="hover:text-foreground transition-colors">Edutech Solutions</a></li>
+                        <li><a href="#" class="hover:text-foreground transition-colors">Fintech Applications</a></li>
+                        <li><a href="#" class="hover:text-foreground transition-colors">AI Integration</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Company</h4>
+                    <ul class="space-y-2 text-muted-foreground">
+                        <li><a href="https://portfolios.cehpoint.co.in/" target="_blank" class="hover:text-foreground transition-colors">Portfolio</a></li>
+                        <li><a href="#" class="hover:text-foreground transition-colors">24-Hour Demo</a></li>
+                        <li><a href="https://internlink.cehpoint.co.in/" target="_blank" class="hover:text-foreground transition-colors">Careers</a></li>
+                        <li><a href="#" class="hover:text-foreground transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-border mt-12 pt-8 text-center text-muted-foreground">
+                <p>&copy; 2024 Cehpoint. All rights reserved. Built with enterprise-grade engineering.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all elements with animation classes
+        document.querySelectorAll('.animate-fade-up, .animate-fade-in, .animate-slide-in').forEach(el => {
+            el.style.animationPlayState = 'paused';
+            observer.observe(el);
+        });
+
+        // Quotation form handling
+        (() => {
+            const form = document.querySelector('form');
+            const resultsSection = document.querySelector('[data-quotation-results]');
+            
+            if (form && resultsSection) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // TODO: Implement AI-powered quotation generation
+                    // This would integrate with backend API for real processing
+                    
+                    // Simulate processing delay
+                    setTimeout(() => {
+                        resultsSection.style.display = 'block';
+                        resultsSection.scrollIntoView({ behavior: 'smooth' });
+                    }, 1500);
+                });
+            }
+        })();
+
+        // Mobile menu toggle (for future implementation)
+        (() => {
+            // TODO: Implement mobile navigation menu
+            // This would handle responsive navigation for mobile devices
+        })();
+    </script>
+</body>
+</html>

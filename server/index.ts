@@ -1,8 +1,11 @@
-import express, { type Request, Response, NextFunction } from "express";
+import express, { type Request, Response, NextFunction, type Express } from "express";
 import { createServer, type Server } from "http";
-import { setupVite, serveStatic, log } from "./vite";
 import { GoogleGenAI } from "@google/genai";
 import { randomUUID } from "crypto";
+import fs from "fs";
+import path from "path";
+import { createServer as createViteServer, createLogger } from "vite";
+import viteConfig from "../vite.config";
 import { insertQuotationRequestSchema, type User, type InsertUser, type QuotationRequest, type InsertQuotationRequest, type QuotationResponse, type InsertQuotationResponse } from "@shared/schema";
 
 const app = express();
@@ -338,8 +341,84 @@ function generateFallbackQuotation(request: QuotationRequest): QuotationAnalysis
   };
 }
 
-// API Routes Implementation
-async function registerRoutes(app: express.Application): Promise<Server> {
+
+// Vite utilities
+const viteLogger = createLogger();
+
+function log(message: string, source = "express") {
+  const formattedTime = new Date().toLocaleTimeString("en-US", {
+    hour: "numeric",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: true,
+  });
+  console.log(`${formattedTime} [${source}] ${message}`);
+}
+
+async function setupVite(app: Express, server: Server) {
+  const serverOptions = {
+    middlewareMode: true,
+    hmr: { server },
+    allowedHosts: true as const,
+  };
+
+  const vite = await createViteServer({
+    ...viteConfig,
+    configFile: false,
+    customLogger: {
+      ...viteLogger,
+      error: (msg, options) => {
+        viteLogger.error(msg, options);
+        process.exit(1);
+      },
+    },
+    server: serverOptions,
+    appType: "custom",
+  });
+
+  app.use(vite.middlewares);
+  app.use("*", async (req, res, next) => {
+    const url = req.originalUrl;
+
+    try {
+      const clientTemplate = path.resolve(
+        import.meta.dirname,
+        "..",
+        "client",
+        "index.html",
+      );
+
+      let template = fs.readFileSync(clientTemplate, "utf-8");
+      template = await vite.transformIndexHtml(url, template);
+
+
+      res.status(200).set({ "Content-Type": "text/html" }).end(template);
+    } catch (e) {
+      if (e instanceof Error) {
+        vite.ssrFixStacktrace(e);
+        console.log(e.stack);
+        res.status(500).end(e.message);
+      }
+    }
+  });
+}
+
+function serveStatic(app: Express) {
+  const distPath = path.resolve(import.meta.dirname, "..", "client", "dist");
+  
+  if (!fs.existsSync(distPath)) {
+    throw new Error(`Could not find the build directory: ${distPath}`);
+  }
+
+  app.use(express.static(distPath, { maxAge: '1y', etag: false }));
+  
+  app.get("*", (_req, res) => {
+    res.sendFile(path.resolve(distPath, "index.html"));
+  });
+}
+
+(async () => {
+  // Register API routes directly
   // Quotation request endpoint
   app.post("/api/quotation", async (req, res) => {
     try {
@@ -390,12 +469,7 @@ async function registerRoutes(app: express.Application): Promise<Server> {
     }
   });
 
-  const httpServer = createServer(app);
-  return httpServer;
-}
-
-(async () => {
-  const server = await registerRoutes(app);
+  const server = createServer(app);
 
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
     const status = err.status || err.statusCode || 500;

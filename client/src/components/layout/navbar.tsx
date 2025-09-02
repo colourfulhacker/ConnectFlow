@@ -10,6 +10,7 @@ export default function Navbar() {
   const navigation = [
     { name: "Services", href: "#", isDropdown: true },
     { name: "AI Solutions", href: "/ai-solutions" },
+    { name: "Incubation", href: "/incubation" },
     { name: "Demo Process", href: "/demo-delivery" },
     { name: "Get Quote", href: "/quotation" },
     { name: "Portfolio", href: "https://portfolios.cehpoint.co.in/", external: true },

@@ -117,7 +117,7 @@ export default function Footer() {
         
         <div className="border-t border-border mt-12 pt-8 text-center text-muted-foreground">
           <p data-testid="footer-copyright">
-            &copy; 2024 Cehpoint. All rights reserved. Built with enterprise-grade engineering.
+            &copy; {new Date().getFullYear()} Cehpoint. All rights reserved. Built with enterprise-grade engineering.
           </p>
         </div>
       </div>

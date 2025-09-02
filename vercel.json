@@ -2,7 +2,7 @@
   "version": 2,
   "builds": [
     {
-      "src": "client/dist/**",
+      "src": "dist/**",
       "use": "@vercel/static"
     },
     {
@@ -17,15 +17,18 @@
     },
     {
       "src": "/(.*)",
-      "dest": "/client/dist/$1"
+      "dest": "/dist/$1"
     }
   ],
-  "outputDirectory": "client/dist",
+  "outputDirectory": "dist",
   "installCommand": "npm install",
-  "buildCommand": "vite build",
+  "buildCommand": "npm run build",
   "functions": {
     "api/**/*.ts": {
       "runtime": "@vercel/node@3"
     }
+  },
+  "env": {
+    "NODE_ENV": "production"
   }
 }

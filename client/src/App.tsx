@@ -12,6 +12,7 @@ import DemoDelivery from "@/pages/demo-delivery";
 import Quotation from "@/pages/quotation";
 import Interns from "@/pages/interns";
 import AISolutions from "@/pages/ai-solutions";
+import Incubation from "@/pages/incubation";
 import Navbar from "@/components/layout/navbar";
 import Footer from "@/components/layout/footer";
 
@@ -28,6 +29,7 @@ function Router() {
           <Route path="/ai-solutions" component={AISolutions} />
           <Route path="/demo-delivery" component={DemoDelivery} />
           <Route path="/quotation" component={Quotation} />
+          <Route path="/incubation" component={Incubation} />
           <Route path="/interns" component={Interns} />
           <Route component={NotFound} />
         </Switch>

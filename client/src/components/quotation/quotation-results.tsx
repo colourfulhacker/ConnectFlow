@@ -1,6 +1,8 @@
 import { Button } from "@/components/ui/button";
-import { Download, ArrowLeft } from "lucide-react";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Download, ArrowLeft, RefreshCw } from "lucide-react";
 import { type QuotationResponse } from "@shared/schema";
+import { useState } from "react";
 
 interface QuotationResultsProps {
   quotation: QuotationResponse;
@@ -8,18 +10,37 @@ interface QuotationResultsProps {
 }
 
 export default function QuotationResults({ quotation, onStartOver }: QuotationResultsProps) {
+  const [selectedCurrency, setSelectedCurrency] = useState<string>('INR');
+  
   const handleDownloadPDF = () => {
     // TODO: Implement PDF generation
     console.log("Downloading PDF...");
   };
 
-  const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat('en-US', {
+  const formatCurrency = (amount: number, currency: string = 'INR') => {
+    const currencyConfig = {
+      INR: { locale: 'en-IN', currency: 'INR' },
+      USD: { locale: 'en-US', currency: 'USD' },
+      THB: { locale: 'th-TH', currency: 'THB' }
+    };
+    
+    const config = currencyConfig[currency as keyof typeof currencyConfig] || currencyConfig.INR;
+    
+    return new Intl.NumberFormat(config.locale, {
       style: 'currency',
-      currency: 'USD',
+      currency: config.currency,
       minimumFractionDigits: 0,
       maximumFractionDigits: 0,
     }).format(amount);
+  };
+
+  const convertCurrency = (amountINR: number, targetCurrency: string) => {
+    const rates = {
+      USD: 0.012, // 1 INR = 0.012 USD
+      THB: 0.41,  // 1 INR = 0.41 THB
+      INR: 1
+    };
+    return Math.round(amountINR * (rates[targetCurrency as keyof typeof rates] || 1));
   };
 
   return (
@@ -33,11 +54,28 @@ export default function QuotationResults({ quotation, onStartOver }: QuotationRe
         </p>
       </div>
 
+      {/* Currency Selector */}
+      <div className="flex justify-center mb-6">
+        <div className="flex items-center space-x-4">
+          <span className="text-sm font-medium">Display currency:</span>
+          <Select value={selectedCurrency} onValueChange={setSelectedCurrency}>
+            <SelectTrigger className="w-32">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="INR">₹ INR</SelectItem>
+              <SelectItem value="USD">$ USD</SelectItem>
+              <SelectItem value="THB">฿ THB</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
+
       {/* Key Metrics */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
         <div className="text-center glass rounded-xl p-6">
           <div className="text-4xl font-bold text-primary mb-2" data-testid="estimated-cost">
-            {formatCurrency(quotation.estimatedCost)}
+            {formatCurrency(convertCurrency(quotation.estimatedCost, selectedCurrency), selectedCurrency)}
           </div>
           <div className="text-muted-foreground">Estimated Cost</div>
         </div>

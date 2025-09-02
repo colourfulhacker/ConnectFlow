@@ -31,7 +31,7 @@ export default function AISolutions() {
       ],
       deliveryTime: "7 days",
       complexity: "Medium",
-      estimatedCost: "$3,500 - $7,500",
+      estimatedCost: "₹2.8L - ₹6L",
       demoIncluded: true
     },
     {
@@ -49,7 +49,7 @@ export default function AISolutions() {
       ],
       deliveryTime: "7 days",
       complexity: "High",
-      estimatedCost: "$5,500 - $12,000",
+      estimatedCost: "₹4.4L - ₹9.6L",
       demoIncluded: true
     },
     {
@@ -67,7 +67,7 @@ export default function AISolutions() {
       ],
       deliveryTime: "7 days",
       complexity: "High",
-      estimatedCost: "$6,000 - $15,000",
+      estimatedCost: "₹4.8L - ₹12L",
       demoIncluded: true
     },
     {
@@ -85,7 +85,7 @@ export default function AISolutions() {
       ],
       deliveryTime: "7 days",
       complexity: "Medium",
-      estimatedCost: "$4,000 - $9,000",
+      estimatedCost: "₹3.2L - ₹7.2L",
       demoIncluded: true
     },
     {
@@ -103,7 +103,7 @@ export default function AISolutions() {
       ],
       deliveryTime: "7 days",
       complexity: "High",
-      estimatedCost: "$5,000 - $12,500",
+      estimatedCost: "₹4L - ₹10L",
       demoIncluded: true
     },
     {
@@ -121,7 +121,7 @@ export default function AISolutions() {
       ],
       deliveryTime: "7 days",
       complexity: "Medium",
-      estimatedCost: "$4,500 - $10,000",
+      estimatedCost: "₹3.6L - ₹8L",
       demoIncluded: true
     },
     {
@@ -139,7 +139,7 @@ export default function AISolutions() {
       ],
       deliveryTime: "7 days",
       complexity: "High",
-      estimatedCost: "$6,500 - $14,000",
+      estimatedCost: "₹5.2L - ₹11.2L",
       demoIncluded: true
     },
     {
@@ -157,7 +157,7 @@ export default function AISolutions() {
       ],
       deliveryTime: "7 days",
       complexity: "High",
-      estimatedCost: "$7,000 - $16,000",
+      estimatedCost: "₹5.6L - ₹12.8L",
       demoIncluded: true
     }
   ];

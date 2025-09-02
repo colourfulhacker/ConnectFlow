@@ -14,7 +14,7 @@ export default function Navbar() {
     { name: "Demo Process", href: "/demo-delivery" },
     { name: "Get Quote", href: "/quotation" },
     { name: "Portfolio", href: "https://portfolios.cehpoint.co.in/", external: true },
-    { name: "Careers", href: "https://internlink.cehpoint.co.in/", external: true },
+    { name: "Careers", href: "/careers" },
   ];
 
   const serviceLinks = [

@@ -149,10 +149,10 @@ Please provide a detailed analysis and quotation in the specified JSON format.`;
 function generateFallbackQuotation(request: QuotationRequest): QuotationAnalysis {
   // Basic cost estimation based on budget range and features
   const budgetMap: Record<string, number> = {
-    "$10k-$25k": 15000,
-    "$25k-$50k": 35000,
-    "$50k-$100k": 75000,
-    "$100k+": 120000,
+    "₹8L-₹20L": 1200000,
+    "₹20L-₹40L": 2800000,
+    "₹40L-₹80L": 6000000,
+    "₹80L+": 9600000,
   };
 
   const timelineMap: Record<string, string> = {

@@ -2,8 +2,228 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Rocket, DollarSign, Shield, Users, Lightbulb, TrendingUp, Award, Globe } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { Rocket, DollarSign, Shield, Users, Lightbulb, TrendingUp, Award, Globe, Mail, FileText } from "lucide-react";
 import { Link } from "wouter";
+import { useState } from "react";
+
+function ApplicationForm() {
+  const [formData, setFormData] = useState({
+    founderName: '',
+    founderEmail: '',
+    founderPhone: '',
+    companyName: '',
+    startupIdea: '',
+    industryFocus: '',
+    teamSize: '',
+    currentStage: '',
+    fundingNeeds: '',
+    timeline: '',
+    previousExperience: '',
+    uniqueValue: ''
+  });
+
+  const handleInputChange = (field: string, value: string) => {
+    setFormData(prev => ({ ...prev, [field]: value }));
+  };
+
+  const generateMailtoLink = () => {
+    const subject = `Incubation Program Application - ${formData.companyName || 'New Startup'}`;
+    const body = `Dear Cehpoint Incubation Team,
+
+I am writing to apply for your startup incubation program. Below are the details of my startup:
+
+FOUNDER INFORMATION:
+Name: ${formData.founderName}
+Email: ${formData.founderEmail}
+Phone: ${formData.founderPhone}
+
+STARTUP DETAILS:
+Company Name: ${formData.companyName}
+Industry Focus: ${formData.industryFocus}
+Current Stage: ${formData.currentStage}
+Team Size: ${formData.teamSize}
+
+STARTUP IDEA:
+${formData.startupIdea}
+
+UNIQUE VALUE PROPOSITION:
+${formData.uniqueValue}
+
+FUNDING REQUIREMENTS:
+Amount Needed: ${formData.fundingNeeds}
+Timeline: ${formData.timeline}
+
+FOUNDER EXPERIENCE:
+${formData.previousExperience}
+
+I believe my startup aligns with your incubation program goals and would benefit greatly from your support including lifetime hosting, maintenance, and funding assistance.
+
+Thank you for considering my application. I look forward to hearing from you.
+
+Best regards,
+${formData.founderName}`;
+
+    return `mailto:incubation@cehpoint.co.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
+  const isFormValid = formData.founderName && formData.founderEmail && formData.companyName && formData.startupIdea;
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="text-2xl flex items-center">
+          <FileText className="w-6 h-6 mr-3 text-primary" />
+          Startup Application Form
+        </CardTitle>
+        <CardDescription>
+          Fill out this form to apply directly to our incubation program. We'll review your application and get back to you within 5 business days.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <Label htmlFor="founder-name">Founder Name *</Label>
+            <Input 
+              id="founder-name"
+              value={formData.founderName}
+              onChange={(e) => handleInputChange('founderName', e.target.value)}
+              placeholder="Your full name"
+            />
+          </div>
+          <div>
+            <Label htmlFor="founder-email">Email Address *</Label>
+            <Input 
+              id="founder-email"
+              type="email"
+              value={formData.founderEmail}
+              onChange={(e) => handleInputChange('founderEmail', e.target.value)}
+              placeholder="your.email@example.com"
+            />
+          </div>
+          <div>
+            <Label htmlFor="founder-phone">Phone Number</Label>
+            <Input 
+              id="founder-phone"
+              value={formData.founderPhone}
+              onChange={(e) => handleInputChange('founderPhone', e.target.value)}
+              placeholder="+91 9876543210"
+            />
+          </div>
+          <div>
+            <Label htmlFor="company-name">Company/Startup Name *</Label>
+            <Input 
+              id="company-name"
+              value={formData.companyName}
+              onChange={(e) => handleInputChange('companyName', e.target.value)}
+              placeholder="Your startup name"
+            />
+          </div>
+          <div>
+            <Label htmlFor="industry-focus">Industry Focus</Label>
+            <Input 
+              id="industry-focus"
+              value={formData.industryFocus}
+              onChange={(e) => handleInputChange('industryFocus', e.target.value)}
+              placeholder="e.g., Fintech, Edutech, Healthcare"
+            />
+          </div>
+          <div>
+            <Label htmlFor="team-size">Current Team Size</Label>
+            <Input 
+              id="team-size"
+              value={formData.teamSize}
+              onChange={(e) => handleInputChange('teamSize', e.target.value)}
+              placeholder="e.g., 2-3 members"
+            />
+          </div>
+          <div>
+            <Label htmlFor="current-stage">Current Stage</Label>
+            <Input 
+              id="current-stage"
+              value={formData.currentStage}
+              onChange={(e) => handleInputChange('currentStage', e.target.value)}
+              placeholder="e.g., Idea, Prototype, MVP, Revenue"
+            />
+          </div>
+          <div>
+            <Label htmlFor="funding-needs">Funding Requirements</Label>
+            <Input 
+              id="funding-needs"
+              value={formData.fundingNeeds}
+              onChange={(e) => handleInputChange('fundingNeeds', e.target.value)}
+              placeholder="e.g., ₹50L - ₹2Cr"
+            />
+          </div>
+        </div>
+
+        <div>
+          <Label htmlFor="startup-idea">Startup Idea & Business Model *</Label>
+          <Textarea 
+            id="startup-idea"
+            value={formData.startupIdea}
+            onChange={(e) => handleInputChange('startupIdea', e.target.value)}
+            placeholder="Describe your startup idea, target market, and business model in detail..."
+            rows={4}
+          />
+        </div>
+
+        <div>
+          <Label htmlFor="unique-value">Unique Value Proposition</Label>
+          <Textarea 
+            id="unique-value"
+            value={formData.uniqueValue}
+            onChange={(e) => handleInputChange('uniqueValue', e.target.value)}
+            placeholder="What makes your startup unique? How do you solve the problem differently?"
+            rows={3}
+          />
+        </div>
+
+        <div>
+          <Label htmlFor="timeline">Expected Timeline</Label>
+          <Input 
+            id="timeline"
+            value={formData.timeline}
+            onChange={(e) => handleInputChange('timeline', e.target.value)}
+            placeholder="e.g., 6 months to MVP, 12 months to revenue"
+          />
+        </div>
+
+        <div>
+          <Label htmlFor="previous-experience">Previous Experience & Background</Label>
+          <Textarea 
+            id="previous-experience"
+            value={formData.previousExperience}
+            onChange={(e) => handleInputChange('previousExperience', e.target.value)}
+            placeholder="Tell us about your professional background, previous startups, relevant experience..."
+            rows={3}
+          />
+        </div>
+
+        <div className="pt-4">
+          <Button 
+            asChild 
+            size="lg" 
+            className="w-full"
+            disabled={!isFormValid}
+          >
+            <a href={generateMailtoLink()}>
+              <Mail className="w-4 h-4 mr-2" />
+              Submit Application via Email
+            </a>
+          </Button>
+          {!isFormValid && (
+            <p className="text-sm text-muted-foreground mt-2 text-center">
+              Please fill in all required fields (marked with *)
+            </p>
+          )}
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
 
 export default function Incubation() {
   const benefits = [
@@ -95,11 +315,11 @@ export default function Incubation() {
               to build the next generation of technology solutions.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" className="text-lg px-8 py-6">
-                <Link href="/quotation">Apply Now</Link>
+              <Button size="lg" className="text-lg px-8 py-6" onClick={() => document.getElementById('application-section')?.scrollIntoView({ behavior: 'smooth' })}>
+                Apply Directly
               </Button>
               <Button variant="outline" size="lg" className="text-lg px-8 py-6">
-                Learn More
+                <Link href="/quotation">Business Quotation</Link>
               </Button>
             </div>
           </motion.div>
@@ -234,6 +454,33 @@ export default function Incubation() {
               </motion.div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Direct Application Section */}
+      <section id="application-section" className="py-20 bg-secondary/30">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">Apply to Our Incubation Program</h2>
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+              Submit your startup idea directly through our application form
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+          >
+            <ApplicationForm />
+          </motion.div>
         </div>
       </section>
 

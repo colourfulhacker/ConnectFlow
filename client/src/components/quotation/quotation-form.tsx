@@ -272,10 +272,10 @@ export default function QuotationForm({ onSubmit, isLoading, setIsLoading }: Quo
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
-                    <SelectItem value="$10k-$25k">$10k - $25k</SelectItem>
-                    <SelectItem value="$25k-$50k">$25k - $50k</SelectItem>
-                    <SelectItem value="$50k-$100k">$50k - $100k</SelectItem>
-                    <SelectItem value="$100k+">$100k+</SelectItem>
+                    <SelectItem value="₹8L-₹20L">₹8L - ₹20L</SelectItem>
+                    <SelectItem value="₹20L-₹40L">₹20L - ₹40L</SelectItem>
+                    <SelectItem value="₹40L-₹80L">₹40L - ₹80L</SelectItem>
+                    <SelectItem value="₹80L+">₹80L+</SelectItem>
                   </SelectContent>
                 </Select>
                 <FormMessage />

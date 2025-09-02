@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { Twitter, Linkedin, Github } from "lucide-react";
+import { Twitter, Linkedin } from "lucide-react";
 
 export default function Footer() {
   const serviceLinks = [
@@ -12,7 +12,7 @@ export default function Footer() {
   const companyLinks = [
     { name: "Portfolio", href: "https://portfolios.cehpoint.co.in/", external: true },
     { name: "24-Hour Demo", href: "/demo-delivery" },
-    { name: "Careers", href: "https://internlink.cehpoint.co.in/", external: true },
+    { name: "Careers", href: "/careers" },
     { name: "Get Quote", href: "/quotation" },
   ];
 
@@ -45,15 +45,6 @@ export default function Footer() {
                 data-testid="social-linkedin"
               >
                 <Linkedin className="w-5 h-5 text-primary" />
-              </a>
-              <a
-                href="https://github.com/cehpoint"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center hover:bg-primary/30 transition-colors cursor-pointer"
-                data-testid="social-github"
-              >
-                <Github className="w-5 h-5 text-primary" />
               </a>
             </div>
           </div>

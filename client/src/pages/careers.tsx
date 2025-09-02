@@ -97,24 +97,28 @@ export default function Careers() {
       ]
     },
     {
-      title: "Full-Stack Development Intern",
+      title: "SDE Intern (Software Development Engineer)",
       department: "Development",
       duration: "3-6 months", 
       stipend: "Up to ₹15,000/month",
-      description: "Work on secure web applications and gain hands-on development experience.",
+      description: "Work on Next.js projects and gain hands-on development experience with modern tech stacks. We focus on practical technology skills, not DSA problems.",
       responsibilities: [
-        "Develop frontend components using React and modern tools",
-        "Build backend APIs with Node.js and databases",
-        "Implement security best practices in code",
-        "Participate in code reviews and testing",
-        "Contribute to open-source projects"
+        "Develop applications using Next.js and modern React patterns",
+        "Build mobile applications with Flutter/Firebase or React Native",
+        "Work with backend technologies including Node.js and Laravel",
+        "Implement Firebase integration for real-time features",
+        "Collaborate on MERN stack projects and migrations to Next.js",
+        "Participate in code reviews and agile development processes"
       ],
       requirements: [
         "Currently pursuing degree in Computer Science/IT",
-        "Knowledge of JavaScript, React, and Node.js",
-        "Understanding of web development fundamentals", 
-        "Basic knowledge of databases (SQL/NoSQL)",
-        "Good communication and teamwork skills"
+        "Must have knowledge in one or more: Flutter + Firebase, Kotlin + Firebase, MERN stack + Firebase, React Native, or Laravel",
+        "MERN developers willing to learn and migrate to Next.js are welcome",
+        "Understanding of modern web/mobile development practices",
+        "Experience with Firebase for backend services",
+        "Java-only developers need not apply - we require the above technology stacks",
+        "Want to learn? Prepare with our free organized course: https://ai-skill-enhancement-and-job-readiness.cehpoint.co.in/",
+        "Good communication and eagerness to work with cutting-edge technologies"
       ]
     }
   ];
